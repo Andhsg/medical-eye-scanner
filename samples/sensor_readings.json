@@ -1,0 +1,8 @@
+{
+  "_description": "Synthetic sensor vectors for testing the /predict endpoint. Order: [hemoglobin_g_dL, sclera_R, sclera_G, sclera_B, SpO2_percent, skin_tone_1to6, age_years]. Values match the class profiles used in training (Dev_Package/AI_Training/src/training/train_vision_first.py). No real patient data.",
+  "default_image_only": [14.0, 190.0, 185.0, 180.0, 98.0, 3.0, 30.0],
+  "anemia":          [8.5, 220.0, 215.0, 210.0, 93.0, 3.0, 40.0],
+  "jaundice":        [14.0, 210.0, 195.0, 130.0, 97.0, 3.0, 35.0],
+  "conjunctivitis":  [14.0, 195.0, 145.0, 150.0, 98.0, 3.0, 28.0],
+  "normal":          [14.5, 195.0, 190.0, 188.0, 98.0, 3.0, 30.0]
+}

@@ -32,6 +32,7 @@ dependencies:
   # Local Storage
   path_provider: ^2.1.1
   sqflite: ^2.3.0
+  path: ^1.8.3 # used directly for DB file paths
 
   # PDF Generation
   pdf: ^3.10.4

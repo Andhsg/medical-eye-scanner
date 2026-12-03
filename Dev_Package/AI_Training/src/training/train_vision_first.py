@@ -140,12 +140,14 @@ class VisionFirstModel(nn.Module):
     """
     Modified HybridMedicalTransformer with increased vision weight
     """
-    def __init__(self):
+    def __init__(self, pretrained: bool = True):
         super().__init__()
         
-        # Vision encoder (EfficientNet-V2-S pretrained)
+        # Vision encoder (EfficientNet-V2-S). ImageNet weights are only needed
+        # for training; when loading a saved checkpoint pass pretrained=False.
         from torchvision.models import efficientnet_v2_s, EfficientNet_V2_S_Weights
-        efficientnet = efficientnet_v2_s(weights=EfficientNet_V2_S_Weights.IMAGENET1K_V1)
+        efficientnet = efficientnet_v2_s(
+            weights=EfficientNet_V2_S_Weights.IMAGENET1K_V1 if pretrained else None)
         
         # Remove classifier
         self.vision_backbone = nn.Sequential(*list(efficientnet.children())[:-2])

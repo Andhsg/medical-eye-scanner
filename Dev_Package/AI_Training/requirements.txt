@@ -1,0 +1,25 @@
+# Core
+torch>=2.1
+torchvision>=0.16
+numpy
+pillow
+opencv-python-headless
+scipy
+pandas
+scikit-learn
+tqdm
+# Training augmentations
+albumentations
+# Evaluation / plots / reports
+matplotlib
+seaborn
+reportlab
+# Export
+onnx
+onnxruntime
+# Inference + explainability server
+fastapi
+uvicorn
+pydantic
+# YOLO eye-region detector (train_yolo.py)
+ultralytics

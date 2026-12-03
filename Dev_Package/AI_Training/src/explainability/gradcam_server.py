@@ -1,10 +1,16 @@
 #!/usr/bin/env python3
 """
-GradCAM Explainability Server for Desktop Lab Testing
-FastAPI server providing real neural network explainability visualizations.
+AI inference + GradCAM explainability server for the Medical Eye Scanner app.
 
-Run with: python src/explainability/gradcam_server.py
-Server will start on http://localhost:8765
+Endpoints (served at both "/" and "/eye-api"):
+  GET  /health   - model status
+  POST /predict  - diagnosis used by the mobile app
+  POST /explain  - GradCAM / saliency / modality contributions
+
+Run from the AI_Training folder:
+    python src/explainability/gradcam_server.py
+Requires models/trained/vision_first_model.pt (see the main README).
+Port can be changed with the EYE_API_PORT environment variable (default 8765).
 """
 import base64
 import io
@@ -16,7 +22,10 @@ import numpy as np
 import torch
 import cv2
 from PIL import Image
-from fastapi import FastAPI, HTTPException
+import os
+import time
+
+from fastapi import APIRouter, FastAPI, HTTPException
 from fastapi.middleware.cors import CORSMiddleware
 from pydantic import BaseModel
 import uvicorn
@@ -50,6 +59,10 @@ model: Optional[VisionFirstModel] = None
 explainer: Optional[MedicalExplainer] = None
 device = torch.device("cuda" if torch.cuda.is_available() else "cpu")
 config = get_config()
+
+
+router = APIRouter()
+CLASS_NAMES = ['anemia', 'jaundice', 'conjunctivitis', 'normal']
 
 
 # ===== Request/Response Models =====
@@ -89,13 +102,12 @@ def load_model():
     checkpoint = torch.load(model_path, map_location=device, weights_only=False)
     
     # Use VisionFirstModel (matches how it was trained)
-    model = VisionFirstModel().to(device)
+    model = VisionFirstModel(pretrained=False).to(device)
     model.load_state_dict(checkpoint['model_state_dict'])
     model.eval()
     
     # Create explainer with correct class names
-    class_names = ['anemia', 'jaundice', 'conjunctivitis', 'normal']
-    explainer = MedicalExplainer(model, class_names)
+    explainer = MedicalExplainer(model, CLASS_NAMES)
     
     print(f"[GradCAM Server] ✓ Model loaded on {device}")
     return True
@@ -148,7 +160,7 @@ async def startup_event():
         print(f"[GradCAM Server] ✗ Failed to load model: {e}")
 
 
-@app.get("/health")
+@router.get("/health")
 async def health_check():
     """Health check endpoint"""
     return {
@@ -158,7 +170,35 @@ async def health_check():
     }
 
 
-@app.post("/explain", response_model=ExplainResponse)
+@router.post("/predict")
+async def predict(request: ExplainRequest):
+    """Diagnosis endpoint consumed by PytorchInferenceService in the Flutter app."""
+    if model is None:
+        return {"isSuccess": False, "errorMessage": "Model not loaded"}
+    try:
+        start = time.time()
+        image_tensor = preprocess_image(base64.b64decode(request.image_base64))
+        sensor_tensor = torch.tensor([request.sensor_data], dtype=torch.float32).to(device)
+        with torch.no_grad():
+            out = model(image_tensor, sensor_tensor)
+        probs = out['probabilities'][0].cpu().tolist()
+        idx = int(np.argmax(probs))
+        return {
+            "isSuccess": True,
+            "prediction": CLASS_NAMES[idx],
+            "predictionIndex": idx,
+            "confidence": float(probs[idx]),
+            "probabilities": probs,
+            "inferenceTimeMs": int((time.time() - start) * 1000),
+            "isRealModel": True,
+            "wasOverridden": False,
+            "overrideReason": None,
+        }
+    except Exception as e:  # noqa: BLE001 - report any failure to the app
+        return {"isSuccess": False, "errorMessage": str(e)}
+
+
+@router.post("/explain", response_model=ExplainResponse)
 async def explain(request: ExplainRequest):
     """Generate explainability visualizations for an image"""
     global model, explainer
@@ -247,6 +287,11 @@ async def explain(request: ExplainRequest):
         )
 
 
+# Serve the same routes at the root and under /eye-api (the path the app uses)
+app.include_router(router)
+app.include_router(router, prefix="/eye-api")
+
+
 # ===== Main Entry Point =====
 if __name__ == "__main__":
     print("=" * 60)
@@ -254,7 +299,8 @@ if __name__ == "__main__":
     print("   Real Neural Network Visualizations for Desktop Lab")
     print("=" * 60)
     print(f"   Device: {device}")
-    print(f"   Endpoint: http://localhost:8765/explain")
+    port = int(os.environ.get("EYE_API_PORT", "8765"))
+    print(f"   Endpoints: http://localhost:{port}/eye-api/{{health,predict,explain}}")
     print("=" * 60)
-    
-    uvicorn.run(app, host="0.0.0.0", port=8765, log_level="info")
+
+    uvicorn.run(app, host="0.0.0.0", port=port, log_level="info")

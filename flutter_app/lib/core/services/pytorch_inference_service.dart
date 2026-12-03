@@ -20,7 +20,7 @@ class PytorchInferenceService {
 
   static const String defaultServerUrl = String.fromEnvironment(
     'AI_SERVER_URL',
-    defaultValue: 'http://localhost:8000/eye-api',
+    defaultValue: 'http://10.0.2.2:8765/eye-api',
   );
   static const String fallbackServerUrl = String.fromEnvironment(
     'AI_SERVER_FALLBACK_URL',

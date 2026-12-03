@@ -43,3 +43,7 @@ Dev_Package/data/
 *.iml
 .DS_Store
 Thumbs.db
+
+# Runtime outputs of the training/eval scripts
+Dev_Package/AI_Training/results/
+Dev_Package/AI_Training/models/checkpoints/

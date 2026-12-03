@@ -239,7 +239,7 @@ def generate_gradcam_samples(pytorch_model_path, output_dir):
     
     # Recreate model architecture
     from src.training.train_vision_first import VisionFirstModel
-    model = VisionFirstModel()
+    model = VisionFirstModel(pretrained=False)
     model.load_state_dict(checkpoint['model_state_dict'])
     model.eval()
     
