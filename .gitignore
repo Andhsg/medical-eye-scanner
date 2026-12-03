@@ -1,0 +1,45 @@
+# ---- Secrets & local config ----
+.env
+.env.*
+*.keystore
+*.jks
+key.properties
+local.properties
+**/Sensors/src/secrets.h
+google-services.json
+GoogleService-Info.plist
+
+# ---- Build outputs ----
+*.apk
+*.aab
+build/
+.dart_tool/
+.flutter-plugins
+.flutter-plugins-dependencies
+**/android/.gradle/
+**/android/app/src/main/java/io/flutter/plugins/GeneratedPluginRegistrant.java
+*.log
+build_log.txt
+
+# ---- Python ----
+__pycache__/
+*.pyc
+.venv/
+
+# ---- Large model weights (distribute via Releases) ----
+*.onnx
+*.pt
+*.pth
+*.tflite
+
+# ---- Data (may contain patient images) ----
+/data/
+Dev_Package/data/
+/datasets/
+
+# ---- IDE / OS ----
+.idea/
+.vscode/
+*.iml
+.DS_Store
+Thumbs.db

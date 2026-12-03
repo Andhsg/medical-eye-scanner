@@ -1,0 +1,83 @@
+name: medical_eye_scanner
+description: AI-Powered Multimodal Medical Eye Diagnosis System
+publish_to: "none"
+version: 1.0.0+1
+
+environment:
+  sdk: ">=3.0.0 <4.0.0"
+
+dependencies:
+  flutter:
+    sdk: flutter
+  flutter_localizations:
+    sdk: flutter
+
+  # State Management
+  flutter_bloc: ^8.1.3
+  equatable: ^2.0.5
+
+  # Camera & Image Processing
+  camera: ^0.10.5+5
+  image_picker: ^1.0.4
+  image: ^4.1.3
+
+  # Remote AI Server Inference (ONNX hosted on FastAPI server)
+
+  # Bluetooth for Medical Sensors
+  flutter_blue_plus: ^1.31.0
+
+  # Charts & Visualization
+  fl_chart: ^0.65.0
+
+  # Local Storage
+  path_provider: ^2.1.1
+  sqflite: ^2.3.0
+
+  # PDF Generation
+  pdf: ^3.10.4
+  printing: ^5.11.1
+
+  # UI & Styling
+  google_fonts: ^8.0.0
+  flutter_animate: ^4.2.0+1
+  shimmer: ^3.0.0
+
+  # Utilities
+  intl: ^0.20.2
+  uuid: ^4.2.1
+  permission_handler: ^11.0.1
+  file_picker: ^10.3.8
+  http: ^1.1.0 # For GradCAM server calls
+  web_socket_channel: ^2.4.0 # For WiFi WebSocket fallback
+  shared_preferences: ^2.2.2 # For ForensicGallery last directory
+  wakelock_plus: ^1.1.4 # Keep screen on during diagnosis
+  font_awesome_flutter: ^10.12.0
+  crypto: ^3.0.3 # For password hashing
+  share_plus: ^7.2.1 # For sharing reports
+  bidi: ^2.0.13
+
+  # Vision tab (قياس النظر)
+  google_mlkit_face_detection: ^0.13.1 # automatic distance from the front camera
+  google_mlkit_text_recognition: ^0.15.0 # scan EyeQue results screen
+  flutter_tts: ^4.2.0 # offline Arabic voice guidance (phone TTS engine)
+  vision_native:
+    path: packages/vision_native # real screen density, brightness, camera intrinsics
+
+  # Biometric & Security
+  local_auth: ^2.1.8 # Fingerprint/Face authentication
+  # Note: Using SharedPreferences for PIN storage (hashed) instead of flutter_secure_storage
+  # This fixes Linux libsecret compatibility issues with Flutter snap
+
+dev_dependencies:
+  flutter_test:
+    sdk: flutter
+  flutter_lints: ^3.0.1
+  build_runner: ^2.4.6
+
+flutter:
+  uses-material-design: true
+
+  # Assets
+  assets:
+    - assets/fonts/
+    - assets/images/

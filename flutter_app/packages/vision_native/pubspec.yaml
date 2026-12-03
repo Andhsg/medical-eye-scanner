@@ -1,0 +1,19 @@
+name: vision_native
+description: Native helpers for the Medical Eye Scanner vision tab (physical display metrics, screen brightness, front-camera intrinsics).
+version: 1.0.0
+publish_to: none
+
+environment:
+  sdk: ">=3.0.0 <4.0.0"
+  flutter: ">=3.3.0"
+
+dependencies:
+  flutter:
+    sdk: flutter
+
+flutter:
+  plugin:
+    platforms:
+      android:
+        package: com.medicaleye.vision_native
+        pluginClass: VisionNativePlugin

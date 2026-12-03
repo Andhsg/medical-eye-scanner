@@ -1,0 +1,51 @@
+======================================================================
+VISION-FIRST MODEL SCIENTIFIC AUDIT REPORT
+======================================================================
+Generated: 2026-01-07 02:11:33
+Model: vision_first_model.onnx (1.7 MB)
+
+----------------------------------------------------------------------
+SECTION 1: ZERO-SENSOR TEST (VISION-ONLY ACCURACY)
+----------------------------------------------------------------------
+Requirement: Accuracy >= 90% with all sensors set to zero
+Result: 99.50%
+Status: ✓ PASSED
+
+Per-Class Results (Zero Sensors):
+  anemia: 152/152 = 100.0%
+  jaundice: 197/197 = 100.0%
+  conjunctivitis: 1114/1118 = 99.6%
+  normal: 732/739 = 99.1%
+
+----------------------------------------------------------------------
+SECTION 2: CONFUSION MATRIX ANALYSIS
+----------------------------------------------------------------------
+See: confusion_matrix_zero_sensors.png
+See: confusion_matrix_default_sensors.png
+
+----------------------------------------------------------------------
+SECTION 3: GRADCAM ANATOMICAL VALIDATION
+----------------------------------------------------------------------
+See: gradcam_validation.png
+
+----------------------------------------------------------------------
+SECTION 4: LEARNING CURVES ANALYSIS
+----------------------------------------------------------------------
+Final Train Accuracy: 100.0%
+Final Val Accuracy: 99.4%
+Train-Val Gap: 0.6%
+Overfitting: ✓ Not Detected
+See: learning_curves.png
+
+======================================================================
+AUDIT SUMMARY
+======================================================================
+✓ MODEL APPROVED FOR FIELD DEPLOYMENT
+
+Key Findings:
+  • Zero-Sensor Accuracy: 99.5% (Req: >= 90%)
+  • Default-Sensor Accuracy: 99.5%
+  • Train-Val Gap: 0.6% (Req: < 2%)
+  • Model Size: 1.7 MB (optimized)
+
+======================================================================
