@@ -92,13 +92,16 @@ flutter build apk --release --split-per-abi \
 cd Dev_Package/AI_Training
 python -m venv .venv && source .venv/bin/activate   # Windows: .venv\Scripts\activate
 pip install -r requirements.txt
-# ضع ملف الأوزان في: models/trained/vision_first_model.pt
+# حمّل الأوزان إلى المكان الصحيح:
+mkdir -p models/trained
+curl -L -o models/trained/vision_first_model.pt \
+  https://github.com/Andhsg/medical-eye-scanner/releases/download/v1.0-shiraa/vision_first_model.pt
 python src/explainability/gradcam_server.py          # http://localhost:8765/eye-api
 ```
 
 السيرفر يوفّر `GET /health` و`POST /predict` و`POST /explain`. هذه هي المسارات نفسها التي يستدعيها التطبيق.
 
-> **أوزان النموذج** (`*.pt`، `*.onnx`) لا تُحفظ داخل المستودع بسبب حجمها (~85 MB). تُرفق في صفحة [Releases](../../releases) عند توفرها.
+> **أوزان النموذج** لا تُحفظ داخل المستودع بسبب حجمها. حمّلها من [Release v1.0-shiraa](https://github.com/Andhsg/medical-eye-scanner/releases/tag/v1.0-shiraa): `vision_first_model.pt` (نموذج التشخيص) و`best.pt` (كاشف العين YOLO).
 
 ### ج) حساسات ESP32 (اختياري)
 
