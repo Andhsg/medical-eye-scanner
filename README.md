@@ -95,13 +95,13 @@ pip install -r requirements.txt
 # حمّل الأوزان إلى المكان الصحيح:
 mkdir -p models/trained
 curl -L -o models/trained/vision_first_model.pt \
-  https://github.com/Andhsg/medical-eye-scanner/releases/download/v1.0-shiraa/vision_first_model.pt
+  https://github.com/AmmarAlHatami/medical-eye-scanner/releases/download/v1.0-shiraa/vision_first_model.pt
 python src/explainability/gradcam_server.py          # http://localhost:8765/eye-api
 ```
 
 السيرفر يوفّر `GET /health` و`POST /predict` و`POST /explain`. هذه هي المسارات نفسها التي يستدعيها التطبيق.
 
-> **أوزان النموذج** لا تُحفظ داخل المستودع بسبب حجمها. حمّلها من [Release v1.0-shiraa](https://github.com/Andhsg/medical-eye-scanner/releases/tag/v1.0-shiraa): `vision_first_model.pt` (نموذج التشخيص) و`best.pt` (كاشف العين YOLO).
+> **أوزان النموذج** لا تُحفظ داخل المستودع بسبب حجمها. حمّلها من [Release v1.0-shiraa](https://github.com/AmmarAlHatami/medical-eye-scanner/releases/tag/v1.0-shiraa): `vision_first_model.pt` (نموذج التشخيص) و`best.pt` (كاشف العين YOLO).
 
 ### ج) حساسات ESP32 (اختياري)
 
